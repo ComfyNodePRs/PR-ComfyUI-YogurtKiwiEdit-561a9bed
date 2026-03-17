@@ -1,0 +1,645 @@
+{
+  "id": "f45fe4d3-37fa-4acf-bd12-dbf8c8805ac8",
+  "revision": 0,
+  "last_node_id": 15,
+  "last_link_id": 31,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "YogurtKiwiEditKiwiEditPipelineLoader",
+      "pos": [
+        -489.99997377748866,
+        -1889.9999517746912
+      ],
+      "size": [
+        828,
+        234.3125
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "pipeline",
+          "type": "KIWI_EDIT_PIPELINE",
+          "links": [
+            16,
+            20,
+            24,
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YogurtKiwiEditKiwiEditPipelineLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "linyq--kiwi-edit-5b-reference-only-diffusers",
+        "auto",
+        true
+      ]
+    },
+    {
+      "id": 3,
+      "type": "LoadVideo",
+      "pos": [
+        -760,
+        -1510
+      ],
+      "size": [
+        282.75,
+        632.8125
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "1.mp4",
+        "image"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "SaveVideo",
+      "pos": [
+        2360,
+        -1760
+      ],
+      "size": [
+        470,
+        1023.640625
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 29
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "video/ComfyUI",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "WanVideoImageResizeToClosest",
+      "pos": [
+        -89.99997377748866,
+        -1509.9999517746912
+      ],
+      "size": [
+        440,
+        249.265625
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoImageResizeToClosest",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        480,
+        832,
+        "crop_to_new"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "GetVideoComponents",
+      "pos": [
+        -410,
+        -1450
+      ],
+      "size": [
+        225,
+        138.265625
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 7,
+      "type": "CreateVideo",
+      "pos": [
+        450.0000431767214,
+        -1629.9999517746912
+      ],
+      "size": [
+        270,
+        147.265625
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 7
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        30
+      ]
+    },
+    {
+      "id": 12,
+      "type": "YogurtKiwiEditKiwiEditVAEEncodeInputs",
+      "pos": [
+        800,
+        -1870
+      ],
+      "size": [
+        490,
+        295.765625
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "KIWI_EDIT_PIPELINE",
+          "link": 16
+        },
+        {
+          "name": "source_video",
+          "type": "VIDEO",
+          "link": 26
+        },
+        {
+          "name": "source_input_video",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": null
+        },
+        {
+          "name": "ref_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "input_video",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "KIWI_EDIT_CONDITIONING",
+          "links": [
+            21,
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YogurtKiwiEditKiwiEditVAEEncodeInputs",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        81,
+        921600,
+        true
+      ]
+    },
+    {
+      "id": 13,
+      "type": "YogurtKiwiEditKiwiEditMLLMEncodeContext",
+      "pos": [
+        820.0000262225113,
+        -1509.9999517746912
+      ],
+      "size": [
+        460,
+        240
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "KIWI_EDIT_PIPELINE",
+          "link": 20
+        },
+        {
+          "name": "conditioning",
+          "type": "KIWI_EDIT_CONDITIONING",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "context",
+          "type": "KIWI_EDIT_CONTEXT",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YogurtKiwiEditKiwiEditMLLMEncodeContext",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "add a red hat to the woman while keeping the facial identity unchanged."
+      ]
+    },
+    {
+      "id": 14,
+      "type": "YogurtKiwiEditKiwiEditGenerateLatents",
+      "pos": [
+        1430.0000570265286,
+        -1719.999048266135
+      ],
+      "size": [
+        460,
+        318.265625
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "KIWI_EDIT_PIPELINE",
+          "link": 24
+        },
+        {
+          "name": "conditioning",
+          "type": "KIWI_EDIT_CONDITIONING",
+          "link": 23
+        },
+        {
+          "name": "context",
+          "type": "KIWI_EDIT_CONTEXT",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latents",
+          "type": "KIWI_EDIT_LATENTS",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YogurtKiwiEditKiwiEditGenerateLatents",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        50,
+        5,
+        941175895354893,
+        "randomize",
+        5,
+        1
+      ]
+    },
+    {
+      "id": 15,
+      "type": "YogurtKiwiEditKiwiEditVAEDecode",
+      "pos": [
+        1970,
+        -1670
+      ],
+      "size": [
+        301.296875,
+        111.265625
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "KIWI_EDIT_PIPELINE",
+          "link": 31
+        },
+        {
+          "name": "latents",
+          "type": "KIWI_EDIT_LATENTS",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "YogurtKiwiEditKiwiEditVAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      4,
+      3,
+      0,
+      6,
+      0,
+      "VIDEO"
+    ],
+    [
+      5,
+      6,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      6,
+      1,
+      7,
+      1,
+      "AUDIO"
+    ],
+    [
+      8,
+      6,
+      2,
+      7,
+      2,
+      "FLOAT"
+    ],
+    [
+      16,
+      1,
+      0,
+      12,
+      0,
+      "KIWI_EDIT_PIPELINE"
+    ],
+    [
+      20,
+      1,
+      0,
+      13,
+      0,
+      "KIWI_EDIT_PIPELINE"
+    ],
+    [
+      21,
+      12,
+      0,
+      13,
+      1,
+      "KIWI_EDIT_CONDITIONING"
+    ],
+    [
+      22,
+      13,
+      0,
+      14,
+      2,
+      "KIWI_EDIT_CONTEXT"
+    ],
+    [
+      23,
+      12,
+      0,
+      14,
+      1,
+      "KIWI_EDIT_CONDITIONING"
+    ],
+    [
+      24,
+      1,
+      0,
+      14,
+      0,
+      "KIWI_EDIT_PIPELINE"
+    ],
+    [
+      26,
+      7,
+      0,
+      12,
+      1,
+      "VIDEO"
+    ],
+    [
+      28,
+      14,
+      0,
+      15,
+      1,
+      "KIWI_EDIT_LATENTS"
+    ],
+    [
+      29,
+      15,
+      0,
+      4,
+      0,
+      "VIDEO"
+    ],
+    [
+      31,
+      1,
+      0,
+      15,
+      0,
+      "KIWI_EDIT_PIPELINE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "ds": {
+      "scale": 0.5445000000000009,
+      "offset": [
+        755.3530572651052,
+        2687.097696741389
+      ]
+    },
+    "workflowRendererVersion": "Vue",
+    "links_added_by_ue": [],
+    "frontendVersion": "1.41.20",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
