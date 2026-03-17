@@ -1,0 +1,12 @@
+[project]
+name = "comfyui-yogurtkiwiedit"
+description = "ComfyUI custom nodes for Kiwi-Edit video editing."
+version = "0.1.0"
+dependencies = [
+    "diffusers>=0.36.0",
+    "accelerate",
+]
+
+[tool.comfy]
+DisplayName = "ComfyUI-YogurtKiwiEdit"
+Icon = ""
